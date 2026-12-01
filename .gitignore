@@ -1,0 +1,54 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+.venv-label/
+venv/
+env/
+
+# Secrets & Local Credentials (TUYỆT ĐỐI KHÔNG ĐẨY LÊN GIT)
+.env
+.env.*
+!.env.example
+
+# Dữ liệu nội bộ nhân viên & Video / Ảnh crop (KHÔNG ĐẨY LÊN GIT)
+data/videos/*
+!data/videos/.gitkeep
+data/crops/*
+!data/crops/.gitkeep
+data/labels/*
+!data/labels/.gitkeep
+data/golden_set/*
+!data/golden_set/.gitkeep
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.jpg
+*.jpeg
+*.png
+*.zip
+*.rar
+*.7z
+
+# Model Weights, Outputs & Logs
+weights/ppe/*
+!weights/ppe/.gitkeep
+weights/yolo/*
+!weights/yolo/.gitkeep
+results/*
+!results/.gitkeep
+runs/
+*.pt
+*.onnx
+*.jsonl
+*.log
+*.csv
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

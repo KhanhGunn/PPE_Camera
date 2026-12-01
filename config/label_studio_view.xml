@@ -1,0 +1,22 @@
+<View>
+  <Image name="img" value="$image" zoom="true"/>
+  <Header value="Mũ (cap)"/>
+  <Choices name="cap" toName="img" choice="single" showInline="true">
+    <Choice value="blue"/><Choice value="other"/><Choice value="none"/><Choice value="na"/>
+  </Choices>
+  <Header value="Áo (shirt)"/>
+  <Choices name="shirt" toName="img" choice="single" showInline="true">
+    <Choice value="black"/><Choice value="other"/><Choice value="na"/>
+  </Choices>
+  <Header value="Quần (pants)"/>
+  <Choices name="pants" toName="img" choice="single" showInline="true">
+    <Choice value="black"/><Choice value="other"/><Choice value="na"/>
+  </Choices>
+  <Header value="Găng tay (gloves)"/>
+  <Choices name="gloves" toName="img" choice="single" showInline="true">
+    <Choice value="yes"/><Choice value="no"/><Choice value="na"/>
+  </Choices>
+  <Choices name="skip" toName="img" choice="single">
+    <Choice value="bỏ ảnh này"/>
+  </Choices>
+</View>

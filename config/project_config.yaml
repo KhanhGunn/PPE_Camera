@@ -1,0 +1,58 @@
+# Cấu hình chuẩn theo Yêu cầu & Hướng dẫn kỹ thuật: Kiểm tra đồng phục nhân viên bếp
+
+cameras:
+  - FE01-1F-KIT-01
+  - FE01-1F-KIT-02
+  - FE01-4F-KIT-01
+  - GS01-1F-KIT-01
+  - GS01-1F-KIT-02
+  - GS01-1F-KIT-03
+  - GS02-1F-KIT-01
+  - GS02-1F-KIT-02
+  - GS02-1F-KIT-03
+  - GS03-1F-KIT-01
+  - GS03-1F-KIT-02
+
+dates:
+  train_val: "20261116"
+  test: "20261117"
+
+# 11.2 & Mục 3: Tham số cắt ảnh crop (dùng chung 100% giữa lúc tạo dataset train & lúc chạy pipeline test)
+crop:
+  detector_weights: "weights/yolo/yolov8s.pt"
+  person_class_id: 0
+  yolo_conf: 0.35
+  yolo_imgsz: 640
+  min_person_height_px: 80
+  expand_x_ratio: 0.08   # Nới 8% mỗi bên theo chiều ngang
+  expand_y_ratio: 0.05   # Nới 5% mỗi bên theo chiều dọc
+  bw_saturation_thresh: 5.0   # Đã kiểm chứng trên 11 cam: đêm hồng ngoại = 0.0, ngày màu FE01-1F-01 thấp nhất ~11.1
+
+# Mục 6.2 & 11.2: Tiền xử lý đầu vào cho Classifier ONNX
+classifier:
+  backbone: "mobilenet_v3_large"
+  input_height: 256
+  input_width: 128
+  pad_value: 114
+  color_order: "RGB"
+
+# Mục 3: Bộ nhãn cố định & Quy tắc vi phạm tách riêng
+labels:
+  cap:
+    classes: ["blue", "other", "none", "na"]
+    violations: ["other", "none"]
+  shirt:
+    classes: ["black", "other", "na"]
+    violations: ["other"]
+  pants:
+    classes: ["black", "other", "na"]
+    violations: ["other"]
+  gloves:
+    classes: ["yes", "no", "na"]
+    violations: ["no"]
+
+# Mục 6 & 9.4: Luật báo vi phạm liên tục theo thời gian
+violation_rule:
+  min_duration_sec: 3.0
+  ignore_na_in_streak: true
+  track_stride_frames: 3

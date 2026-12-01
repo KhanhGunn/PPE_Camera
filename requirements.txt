@@ -1,0 +1,18 @@
+# Lưu ý: Cài PyTorch bản CUDA trước (tùy driver), rồi cài file này:
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+ultralytics>=8.3.0
+lap>=0.5.12
+opencv-python>=4.9.0
+numpy>=1.26.0
+pandas>=2.2.0
+scikit-learn>=1.5.0
+pillow>=10.3.0
+matplotlib>=3.9.0
+pyyaml>=6.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+tqdm>=4.66.0
+onnx>=1.16.0
+onnxslim>=0.1.34
+onnxruntime>=1.18.0
+ollama>=0.4.0
